@@ -168,9 +168,9 @@ public class StaffPeripheral implements IPeripheral {
     }
 
     @LuaFunction("pushStack")
-    public final void lua$pushStack(IArguments args, ILuaContext lua) throws LuaException {
+    public final MethodResult lua$pushStack(IArguments args, ILuaContext lua) throws LuaException {
         var allArgs = args.getAll();
-        doMainThreadTask(() -> {
+        return doMainThreadTask(() -> {
             var newStack = new TreeList.TreeListBuilder<Iota>().addAll(getStack());
             for (Object arg : allArgs)
                 newStack.addOne(deserializeIota(arg));
@@ -205,8 +205,8 @@ public class StaffPeripheral implements IPeripheral {
 
     @LuaFunction("setStack")
     @SuppressWarnings("unchecked")
-    public final void lua$setStack(Map<?, ?> luaIotasSeq, ILuaContext lua) throws LuaException {
-        doMainThreadTask(() -> {
+    public final MethodResult lua$setStack(Map<?, ?> luaIotasSeq, ILuaContext lua) throws LuaException {
+        return doMainThreadTask(() -> {
             var stack = new TreeList.TreeListBuilder<Iota>();
 
             LuaOps.TableSpliterator.create((Map<Object, Object>) luaIotasSeq)
@@ -226,16 +226,16 @@ public class StaffPeripheral implements IPeripheral {
     }
 
     @LuaFunction("setRavenmind")
-    public final void lua$setRavenmind(Object iota, ILuaContext lua) throws LuaException {
-        doMainThreadTask(() -> {
+    public final MethodResult lua$setRavenmind(Object iota, ILuaContext lua) throws LuaException {
+        return doMainThreadTask(() -> {
             setRavenmind(deserializeIota(iota));
             return null;
         }, lua);
     }
 
     @LuaFunction("clear")
-    public final void lua$clear(ILuaContext lua) throws LuaException {
-        doMainThreadTask(() -> {
+    public final MethodResult lua$clear(ILuaContext lua) throws LuaException {
+        return doMainThreadTask(() -> {
             var image = vm.getImage();
             image = image.copy(
                     TreeList.empty(), //clear stack
@@ -379,11 +379,13 @@ public class StaffPeripheral implements IPeripheral {
     /**
      * Helper wrapper method that adds {@code needsWait} handling and enqueues {@code task} on main thread.<p>
      * Useful for methods that don't need the result of {@code task}.
+     *
      * @param task task to execute on main thread.
+     * @return
      */
-    public void doMainThreadTask(Callable<Void> task, ILuaContext lua) throws LuaException {
+    public MethodResult doMainThreadTask(Callable<Void> task, ILuaContext lua) throws LuaException {
         synchronized (needsWait) {
-            lua.issueMainThreadTask(() -> {
+            var result = lua.executeMainThreadTask(() -> {
                 try {
                     task.call();
                 } catch (LuaException e) {
@@ -396,6 +398,7 @@ public class StaffPeripheral implements IPeripheral {
                 return new Object[0];
             });
             needsWait.set(true);
+            return result;
         }
     }
 

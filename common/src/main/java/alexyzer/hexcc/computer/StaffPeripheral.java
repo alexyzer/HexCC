@@ -309,7 +309,7 @@ public class StaffPeripheral implements IPeripheral {
 
     public void setStack(TreeList<Iota> newStack, ILuaContext lua) throws LuaException {
         var image = vm.getImage();
-        if (IotaType.isTooLargeToSerialize(newStack)) doMishap(new MishapStackSize(), lua);
+        if (IotaType.isTooLargeToSerialize(newStack)) doMishap(new MishapStackSize());
         image = image.copy(newStack, image.getParenCount(), image.getParenthesized(), image.getEscapeNext(), image.getSimulateNext(), image.getOpsConsumed(), image.getComponents());
         vm.setImage(image);
         recalculateStackSize();
@@ -330,20 +330,13 @@ public class StaffPeripheral implements IPeripheral {
     }
 
     static Mishap.Context NULL_MISHAP_CTX = new Mishap.Context(null, null);
-    public void doMishap(Mishap mishap, ILuaContext lua) throws LuaException {
+    public void doMishap(Mishap mishap) throws LuaException {
 
         cast$exhaust();
+        vm.performSideEffects(List.of(new OperatorSideEffect.DoMishap(mishap, NULL_MISHAP_CTX)));
 
-        //Send out a task to perform side effects
-        doMainThreadTask(() -> {
-            vm.performSideEffects(List.of(new OperatorSideEffect.DoMishap(mishap, NULL_MISHAP_CTX)));
-            return null;
-        }, lua);
-
-        //Throw error meanwhile
         var msgComponent = mishap.errorMessageWithName(vm.getEnv(), NULL_MISHAP_CTX);
         if (msgComponent != null) {
-            //Getting a message is expected to be thread safe
             var msgString = LanguageWorkaround.getEnglishComponentString.apply(msgComponent);
             throw new LuaException(msgString);
         } else

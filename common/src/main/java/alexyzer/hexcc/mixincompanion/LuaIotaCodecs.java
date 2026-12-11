@@ -16,6 +16,7 @@ import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.ObjectUtils;
 
@@ -204,7 +205,8 @@ public class LuaIotaCodecs {
                     UUIDUtil.STRING_CODEC.fieldOf("entityId").forGetter(EntityIota::getEntityId),
                     Codec.STRING.optionalFieldOf("entityName").forGetter(iota -> Optional.ofNullable(iota.getRawName()))
             ).apply(inst, (entityId, entityName) -> {
-                var entityIota = new EntityIota(entityId, null);
+                @SuppressWarnings("OptionalIsPresent")
+                var entityIota = new EntityIota(entityId, entityName.isPresent() ? Component.literal(entityName.get()) : null);
                 ((EntityIotaHexCCAccess) entityIota).hexcc$setArtificial(true);
                 return entityIota;
             })

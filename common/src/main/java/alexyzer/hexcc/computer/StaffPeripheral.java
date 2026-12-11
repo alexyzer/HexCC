@@ -310,6 +310,7 @@ public class StaffPeripheral implements IPeripheral {
     public void setStack(TreeList<Iota> newStack, ILuaContext lua) throws LuaException {
         var image = vm.getImage();
         if (IotaType.isTooLargeToSerialize(newStack)) doMishap(new MishapStackSize());
+        needsUpdate = true;
         image = image.copy(newStack, image.getParenCount(), image.getParenthesized(), image.getEscapeNext(), image.getSimulateNext(), image.getOpsConsumed(), image.getComponents());
         vm.setImage(image);
         recalculateStackSize();
@@ -334,6 +335,7 @@ public class StaffPeripheral implements IPeripheral {
 
         cast$exhaust();
         vm.performSideEffects(List.of(new OperatorSideEffect.DoMishap(mishap, NULL_MISHAP_CTX)));
+        needsUpdate = true;
 
         var msgComponent = mishap.errorMessageWithName(vm.getEnv(), NULL_MISHAP_CTX);
         if (msgComponent != null) {

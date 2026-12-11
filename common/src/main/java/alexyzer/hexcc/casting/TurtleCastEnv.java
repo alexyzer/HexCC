@@ -90,7 +90,12 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
 
     @Override
     protected long extractMediaEnvironment(long cost, boolean simulate) {
-        return 0;
+        var turtleInventory = turtle.getInventory();
+        return Util.extractMediaFromInventory(
+                Util.getItems(turtleInventory),
+                cost, false, simulate, null,
+                turtleInventory.getContainerSize()
+        );
     }
 
     @Override

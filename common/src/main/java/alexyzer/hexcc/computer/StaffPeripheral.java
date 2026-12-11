@@ -107,15 +107,7 @@ public class StaffPeripheral implements IPeripheral {
     @Override
     public void detach(@NotNull IComputerAccess computer) {
         //Unload here
-
-        if (HexCCConfig.PERSIST_STATE)
-            dataSetter.accept(
-                DataComponentPatch
-                    .builder()
-                    .set(StaffSaveComponent.INSTANCE, vm.getImage())
-                    .build()
-            );
-
+        save();
         vm = null;
         computer = null;
     }
@@ -123,6 +115,16 @@ public class StaffPeripheral implements IPeripheral {
     @Override
     public boolean equals(@Nullable IPeripheral other) {
         return this == other;
+    }
+
+    public void save() {
+        if (HexCCConfig.PERSIST_STATE)
+            dataSetter.accept(
+                DataComponentPatch
+                        .builder()
+                        .set(StaffSaveComponent.INSTANCE, vm.getImage())
+                        .build()
+            );
     }
 
     //This only ever lives on main thread
@@ -142,6 +144,8 @@ public class StaffPeripheral implements IPeripheral {
 
             image = image.copy(image.getStack(), image.getParenCount(), image.getParenthesized(), image.getEscapeNext(), image.getSimulateNext(), ops_consumed, image.getComponents());
             vm.setImage(image);
+
+            save();
         }
     }
 

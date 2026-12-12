@@ -145,4 +145,9 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
     public void produceParticles(ParticleSpray particles, FrozenPigment colorizer) {
         particles.sprayParticles(world, colorizer);
     }
+
+    @Override
+    public boolean isEnlightened() {
+        return true;
+    }
 }

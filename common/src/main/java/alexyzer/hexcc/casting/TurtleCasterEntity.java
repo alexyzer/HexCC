@@ -254,7 +254,7 @@ public class TurtleCasterEntity extends LivingEntity {
         if (turtle instanceof TurtleBrain actualTurtle) {
             var fuelConsumption = (int) Math.max(
                     Math.ceil(
-                            (NOMINAL_HEALTH - newHeath) * HexCCConfig.MEDIA_TO_FUEL_RATIO
+                            (NOMINAL_HEALTH - newHeath) / HexCCConfig.DUST_FOR_FUEL_RATIO
                     ), 0
             );
             if (!actualTurtle.consumeFuel(fuelConsumption)) {

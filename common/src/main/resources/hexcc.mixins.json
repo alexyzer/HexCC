@@ -12,6 +12,8 @@
     "CircleOpMixins$OpImpetusPosMixin",
     "EntityIotaMixin",
     "PatternRegistryManifestAccessor",
+    "TurtleBrainMixin",
+    "TurtleMoveCommandMixin",
     "codec.EntityIotaCodecRedirector",
     "codec.HexPatternCodecRedirector",
     "codec.TypedIotaCodecRedirector"

@@ -1,6 +1,7 @@
 package alexyzer.hexcc.fabric;
 
 import alexyzer.hexcc.HexCC;
+import alexyzer.hexcc.casting.TurtleCasterEntity;
 import alexyzer.hexcc.computer.StaffPocketUpgrade;
 import alexyzer.hexcc.computer.StaffTurtleUpgrade;
 import alexyzer.hexcc.computer.StaffUpgrade;
@@ -10,6 +11,7 @@ import dan200.computercraft.api.turtle.ITurtleUpgrade;
 import dan200.computercraft.api.upgrades.UpgradeType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.SimpleResourceReloadListener;
 import net.minecraft.core.Registry;
@@ -23,6 +25,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 
 public final class HexCCFabric implements ModInitializer {
+
     @Override
     public void onInitialize() {
         // This code runs as soon as Minecraft is in a mod-load-ready state.
@@ -36,6 +39,17 @@ public final class HexCCFabric implements ModInitializer {
                 BuiltInRegistries.DATA_COMPONENT_TYPE,
                 StaffSaveComponent.RESOURCE_LOCATION,
                 StaffSaveComponent.INSTANCE
+        );
+
+        Registry.register(
+                BuiltInRegistries.ENTITY_TYPE,
+                TurtleCasterEntity.RESOURCE_LOCATION,
+                TurtleCasterEntity.TYPE
+        );
+
+        FabricDefaultAttributeRegistry.register(
+                TurtleCasterEntity.TYPE,
+                TurtleCasterEntity.DEFAULT_ATTRIBUTE_SUPPLIER
         );
 
         @SuppressWarnings("unchecked")

@@ -11,8 +11,6 @@ import dan200.computercraft.api.client.turtle.TurtleUpgradeModeller;
 import dan200.computercraft.api.pocket.IPocketUpgrade;
 import dan200.computercraft.api.turtle.ITurtleUpgrade;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
@@ -63,9 +61,7 @@ public final class HexCCNeoForge {
     public static void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
         event.put(
                 TurtleCasterEntity.TYPE,
-                AttributeSupplier.builder()
-                        .add(Attributes.MAX_HEALTH, TurtleCasterEntity.NOMINAL_HEALTH)
-                        .build()
+                TurtleCasterEntity.DEFAULT_ATTRIBUTE_SUPPLIER
         );
     }
 

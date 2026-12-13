@@ -11,6 +11,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -42,6 +44,8 @@ public class TurtleCasterEntity extends LivingEntity {
     public static final float EYE_HEIGHT = 0.5625f;
     public static final float GROUND_OFFSET = 0.125f;
 
+    public static final float NOMINAL_HEALTH = 20f;
+
     public static final EntityType<TurtleCasterEntity> TYPE =
             EntityType.Builder.<TurtleCasterEntity>of(TurtleCasterEntity::new, MobCategory.MISC)
                     .sized(WIDTH, HEIGHT)
@@ -49,6 +53,11 @@ public class TurtleCasterEntity extends LivingEntity {
                     .noSummon()
                     .noSave()
                     .build(RESOURCE_LOCATION.toString());
+
+    public static final AttributeSupplier DEFAULT_ATTRIBUTE_SUPPLIER =
+            AttributeSupplier.builder()
+                    .add(Attributes.MAX_HEALTH, NOMINAL_HEALTH)
+                    .build();
 
     //EntityFactory constructor
     protected TurtleCasterEntity(EntityType<TurtleCasterEntity> entityType, Level level) {
@@ -234,8 +243,6 @@ public class TurtleCasterEntity extends LivingEntity {
 
 
     //Redirect health access
-
-    public static final float NOMINAL_HEALTH = 20f;
 
     @Override
     public float getHealth() {

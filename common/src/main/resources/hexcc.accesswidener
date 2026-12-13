@@ -2,3 +2,8 @@ accessWidener v2 named
 
 accessible method net/minecraft/world/damagesource/DamageSources source (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/damagesource/DamageSource;
 accessible method net/minecraft/client/resources/language/ClientLanguage <init> (Ljava/util/Map;Z)V
+extendable method net/minecraft/world/entity/Entity setPosRaw (DDD)V
+extendable method net/minecraft/world/entity/Entity getX ()D
+extendable method net/minecraft/world/entity/Entity getY ()D
+extendable method net/minecraft/world/entity/Entity getZ ()D
+extendable method net/minecraft/world/entity/LivingEntity swapHandItems ()V

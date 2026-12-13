@@ -24,11 +24,13 @@ import java.util.function.Predicate;
 public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedCastEnv {
 
     public final ITurtleAccess turtle;
+    public final TurtleCasterEntity castingEntity;
     public FrozenPigment pigment = FrozenPigment.DEFAULT.get();
 
     public TurtleCastEnv(ITurtleAccess turtle) {
-        super(((ServerLevel) turtle.getLevel()));
+        super((ServerLevel) turtle.getLevel());
         this.turtle = turtle;
+        this.castingEntity = new TurtleCasterEntity(turtle, turtle.getLevel());
     }
 
 
@@ -44,12 +46,12 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
 
     @Override
     public Vec3 getPos() {
-        return turtle.getPosition().getCenter();
+        return castingEntity.position();
     }
 
     @Override
     public Vec3 getDir() {
-        return Vec3.atLowerCornerOf(turtle.getDirection().getNormal());
+        return castingEntity.getLookAngle();
     }
 
     public @Nullable OperatorSideEffect.DoMishap getLastMishap() {
@@ -75,7 +77,7 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
 
     @Override
     public @Nullable LivingEntity getCastingEntity() {
-        return null;
+        return castingEntity;
     }
 
     @Override

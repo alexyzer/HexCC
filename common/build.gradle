@@ -14,6 +14,7 @@ dependencies {
 
     //CC:Tweaked common
     compileOnly("cc.tweaked:cc-tweaked-$rootProject.minecraft_version-common-api:$rootProject.cc_tweaked_version")
+    compileOnly("cc.tweaked:cc-tweaked-$rootProject.minecraft_version-common:$rootProject.cc_tweaked_version")
 
     //HexCasting common
     modCompileOnly(rootProject.files("libs/hexcasting-common-$rootProject.minecraft_version-${rootProject.hexcasting_version}.jar"))

@@ -8,6 +8,7 @@ import at.petrak.hexcasting.api.mod.HexConfig;
 import at.petrak.hexcasting.api.utils.MediaHelper;
 import at.petrak.hexcasting.common.lib.HexDamageTypes;
 import net.minecraft.ResourceLocationException;
+import net.minecraft.core.Direction;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -165,5 +166,17 @@ public class Util {
         //Remove leading spaces
         return onlyAlpha.trim();
         //I did ask AI to help me explain the Normalizer and \p{M}
+    }
+
+    public static Direction getDominantDirection(double x, double y, double z) {
+        var dx = Math.abs(x);
+        var dy = Math.abs(y);
+        var dz = Math.abs(z);
+        if (dx >= dy && dx >= dz)
+            return x >= 0 ? Direction.EAST : Direction.WEST;
+        else if (dy >= dz)
+            return y >= 0 ? Direction.UP : Direction.DOWN;
+        else
+            return z >= 0 ? Direction.SOUTH : Direction.NORTH;
     }
 }

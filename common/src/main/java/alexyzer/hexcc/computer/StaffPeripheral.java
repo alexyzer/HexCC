@@ -37,6 +37,8 @@ import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Callable;
@@ -274,28 +276,34 @@ public class StaffPeripheral implements IPeripheral {
         var env = vm.getEnv();
         var level = env.getWorld();
 
-        if (iota instanceof ListIota listIota)
-            vm.queueExecuteAndWrapIotas(listIota.getList(), level);
-        else
-            vm.queueExecuteAndWrapIota(iota, level);
+        try {
+           MethodFrame.push(this);
 
-        if (env instanceof IComputerBasedCastEnv attachment) {
-            var mishap = attachment.getLastMishap();
-            if (mishap != null) {
-                cast$exhaust();
-                try {
-                    var msgComponent = mishap.getMishap().errorMessageWithName(env, mishap.getErrorCtx());
-                    if (msgComponent != null) {
-                        var msgString = LanguageWorkaround.getEnglishComponentString.apply(msgComponent);
-                        throw new LuaException(msgString);
-                    } else
-                        throw new LuaException(null);
-                } finally {
-                    attachment.clearMishap();
-                    attachment.getRevealBuffer().clear();
-                }
-            }
-            return MethodResult.of(attachment.dumpRevealBuffer().toArray());
+           if (iota instanceof ListIota listIota)
+               vm.queueExecuteAndWrapIotas(listIota.getList(), level);
+           else
+               vm.queueExecuteAndWrapIota(iota, level);
+
+           if (env instanceof IComputerBasedCastEnv attachment) {
+               var mishap = attachment.getLastMishap();
+               if (mishap != null) {
+                   cast$exhaust();
+                   try {
+                       var msgComponent = mishap.getMishap().errorMessageWithName(env, mishap.getErrorCtx());
+                       if (msgComponent != null) {
+                           var msgString = LanguageWorkaround.getEnglishComponentString.apply(msgComponent);
+                           throw new LuaException(msgString);
+                       } else
+                           throw new LuaException(null);
+                   } finally {
+                       attachment.clearMishap();
+                       attachment.getRevealBuffer().clear();
+                   }
+               }
+               return MethodResult.of(attachment.dumpRevealBuffer().toArray());
+           }
+        } finally {
+            MethodFrame.pop();
         }
 
         HexCC.LOGGER.warn("Used cast() in environment without IComputerBasedCastEnv attachment.");
@@ -415,6 +423,22 @@ public class StaffPeripheral implements IPeripheral {
         totalStackSize = 0;
         for (Iota iota : vm.getImage().getStack()) {
             totalStackSize += iota.size();
+        }
+    }
+
+    public static class MethodFrame {
+        private static final ThreadLocal<Deque<StaffPeripheral>> frames = ThreadLocal.withInitial(ArrayDeque::new);
+
+        public static @Nullable StaffPeripheral getCurrent() {
+            return frames.get().peek();
+        }
+
+        public static void push(StaffPeripheral staff) {
+            frames.get().push(staff);
+        }
+
+        public static void pop() {
+            frames.get().pop();
         }
     }
 }

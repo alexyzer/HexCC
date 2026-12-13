@@ -1,6 +1,7 @@
 package alexyzer.hexcc.neoforge;
 
 import alexyzer.hexcc.HexCC;
+import alexyzer.hexcc.casting.TurtleCasterEntity;
 import alexyzer.hexcc.computer.StaffPocketUpgrade;
 import alexyzer.hexcc.computer.StaffTurtleUpgrade;
 import alexyzer.hexcc.computer.StaffUpgrade;
@@ -10,11 +11,14 @@ import dan200.computercraft.api.client.turtle.TurtleUpgradeModeller;
 import dan200.computercraft.api.pocket.IPocketUpgrade;
 import dan200.computercraft.api.turtle.ITurtleUpgrade;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
@@ -46,6 +50,22 @@ public final class HexCCNeoForge {
                 IPocketUpgrade.typeRegistry(),
                 StaffUpgrade.RESOURCE_LOCATION,
                 () -> StaffPocketUpgrade.TYPE
+        );
+
+        event.register(
+                Registries.ENTITY_TYPE,
+                TurtleCasterEntity.RESOURCE_LOCATION,
+                () -> TurtleCasterEntity.TYPE
+        );
+    }
+
+    @SubscribeEvent
+    public static void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
+        event.put(
+                TurtleCasterEntity.TYPE,
+                AttributeSupplier.builder()
+                        .add(Attributes.MAX_HEALTH, TurtleCasterEntity.NOMINAL_HEALTH)
+                        .build()
         );
     }
 

@@ -8,6 +8,7 @@ import at.petrak.hexcasting.api.casting.eval.MishapEnvironment;
 import at.petrak.hexcasting.api.casting.eval.sideeffects.OperatorSideEffect;
 import at.petrak.hexcasting.api.pigment.FrozenPigment;
 import dan200.computercraft.api.turtle.ITurtleAccess;
+import dan200.computercraft.api.turtle.TurtleSide;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -93,11 +95,26 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
     @Override
     protected long extractMediaEnvironment(long cost, boolean simulate) {
         var turtleInventory = turtle.getInventory();
-        return Util.extractMediaFromInventory(
-                Util.getItems(turtleInventory),
-                cost, false, simulate, null,
-                turtleInventory.getContainerSize()
-        );
+        var items = new ItemStack[18];
+
+        var leftUpgrade = turtle.getUpgradeHandle(TurtleSide.LEFT);
+        items[0] = leftUpgrade != null ? leftUpgrade.getItem() : ItemStack.EMPTY;
+
+        var rightUpgrade = turtle.getUpgradeHandle(TurtleSide.RIGHT);
+        items[1] = rightUpgrade != null ? rightUpgrade.getItem() : ItemStack.EMPTY;
+
+        for (int i = 0; i < 16; i++) items[i+2] = turtleInventory.getItem(i);
+
+        try {
+            return Util.extractMediaFromInventory(
+                    Arrays.asList(items),
+                    cost, false, simulate, null,
+                    18
+            );
+        } finally {
+            if (leftUpgrade != null) leftUpgrade.setItem(items[0]);
+            if (rightUpgrade != null) rightUpgrade.setItem(items[1]);
+        }
     }
 
     @Override

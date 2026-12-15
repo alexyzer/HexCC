@@ -48,9 +48,9 @@ public class BatteryTurtleUpgrade implements ITurtleUpgrade {
 
                 @Override
                 public @NotNull TransformedModel getModel(BatteryTurtleUpgrade upgrade, @Nullable ITurtleAccess turtle, @NotNull TurtleSide side, @NotNull DataComponentPatch data) {
-                    var upgradeData = turtle != null ? turtle.getUpgradeWithData(side) : null;
-                    return upgradeData != null
-                            ? getModelForItem(upgradeData.getUpgradeItem(), side)
+                    var upgradeHandle = turtle != null ? turtle.getUpgradeHandle(side) : null;
+                    return upgradeHandle != null
+                            ? getModelForItem(upgradeHandle.getItem(), side)
                             : getModelForItem(HexItems.BATTERY_CRYSTAL_STACK.get(), side);
                 }
 

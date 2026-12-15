@@ -35,7 +35,7 @@
     "minecraft": "~1.21.1",
     "java": ">=21",
     "hexcasting": ">=0.12.0-devel-pre-62",
-    "computercraft": "*",
+    "computercraft": ">=1.121",
     "cloth-config": "*"
   },
   "suggests": {

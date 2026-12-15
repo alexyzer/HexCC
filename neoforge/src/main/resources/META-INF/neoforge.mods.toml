@@ -38,7 +38,7 @@ side = "BOTH"
 [[dependencies.hexcc]]
 modId = "computercraft"
 type = "required"
-versionRange = "[1.113.0,)"
+versionRange = "[1.121,)"
 ordering = "NONE"
 side = "BOTH"
 

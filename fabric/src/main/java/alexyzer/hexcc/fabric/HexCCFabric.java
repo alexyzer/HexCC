@@ -2,6 +2,7 @@ package alexyzer.hexcc.fabric;
 
 import alexyzer.hexcc.HexCC;
 import alexyzer.hexcc.casting.TurtleCasterEntity;
+import alexyzer.hexcc.computer.BatteryTurtleUpgrade;
 import alexyzer.hexcc.computer.StaffPocketUpgrade;
 import alexyzer.hexcc.computer.StaffTurtleUpgrade;
 import alexyzer.hexcc.computer.StaffUpgrade;
@@ -62,6 +63,7 @@ public final class HexCCFabric implements ModInitializer {
 
         Registry.register(TURTLE_UPGRADE_SERIALIZERS, StaffUpgrade.RESOURCE_LOCATION, StaffTurtleUpgrade.TYPE);
         Registry.register(POCKET_UPGRADE_SERIALIZERS, StaffUpgrade.RESOURCE_LOCATION, StaffPocketUpgrade.TYPE);
+        Registry.register(TURTLE_UPGRADE_SERIALIZERS, BatteryTurtleUpgrade.RESOURCE_LOCATION, BatteryTurtleUpgrade.TYPE);
 
         ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new SimpleResourceReloadListener<Void>() {
             @Override

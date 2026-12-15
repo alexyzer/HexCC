@@ -2,6 +2,7 @@ package alexyzer.hexcc.neoforge;
 
 import alexyzer.hexcc.HexCC;
 import alexyzer.hexcc.casting.TurtleCasterEntity;
+import alexyzer.hexcc.computer.BatteryTurtleUpgrade;
 import alexyzer.hexcc.computer.StaffPocketUpgrade;
 import alexyzer.hexcc.computer.StaffTurtleUpgrade;
 import alexyzer.hexcc.computer.StaffUpgrade;
@@ -39,11 +40,10 @@ public final class HexCCNeoForge {
                 () -> StaffSaveComponent.INSTANCE
         );
 
-        event.register(
-                ITurtleUpgrade.typeRegistry(),
-                StaffUpgrade.RESOURCE_LOCATION,
-                () -> StaffTurtleUpgrade.TYPE
-        );
+        event.register(ITurtleUpgrade.typeRegistry(), helper -> {
+            helper.register(StaffUpgrade.RESOURCE_LOCATION, StaffTurtleUpgrade.TYPE);
+            helper.register(BatteryTurtleUpgrade.RESOURCE_LOCATION, BatteryTurtleUpgrade.TYPE);
+        });
         event.register(
                 IPocketUpgrade.typeRegistry(),
                 StaffUpgrade.RESOURCE_LOCATION,
@@ -68,6 +68,7 @@ public final class HexCCNeoForge {
     @SubscribeEvent
     public static void registerTurtleModellers(RegisterTurtleModellersEvent event) {
         event.register(StaffTurtleUpgrade.TYPE, TurtleUpgradeModeller.flatItem());
+        event.register(BatteryTurtleUpgrade.TYPE, BatteryTurtleUpgrade.UPGRADE_MODELLER);
     }
 
     @SubscribeEvent

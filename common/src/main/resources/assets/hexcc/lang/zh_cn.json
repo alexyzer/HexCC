@@ -1,5 +1,6 @@
 {
   "upgrade.hexcc.staff.adjective": "施法",
+  "upgrade.hexcc.battery.adjective": "媒质",
   "text.autoconfig.hexcc.option.ALLOW_UNKNOWN_IOTAS": "允许反序列化类型未知的iota",
   "text.autoconfig.hexcc.option.ALLOW_PLAYER_DESERIALIZATION": "允许反序列化玩家iota",
   "text.autoconfig.hexcc.option.ALLOW_INVALID_PATTERNS": "允许反序列化无效的图案iota",

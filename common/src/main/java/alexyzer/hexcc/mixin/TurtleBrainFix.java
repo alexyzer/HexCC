@@ -32,7 +32,7 @@ public abstract class TurtleBrainFix {
     public void detachOldPeripheral(
             TurtleSide side, @Nullable UpgradeData<@NotNull ITurtleUpgrade> upgrade, CallbackInfoReturnable<Boolean> cir
     ) {
-        var computer = owner.getServerComputer();
+        var computer = owner.getLevel() != null ? owner.getServerComputer() : null;
         if (computer != null) computer.setPeripheral(toDirection(side), null);
     }
 }

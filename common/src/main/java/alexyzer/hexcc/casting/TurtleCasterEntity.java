@@ -3,6 +3,7 @@ package alexyzer.hexcc.casting;
 import alexyzer.hexcc.HexCC;
 import alexyzer.hexcc.HexCCConfig;
 import alexyzer.hexcc.misc.Util;
+import alexyzer.hexcc.mixincompanion.FreeTurtleMoveCommand;
 import dan200.computercraft.api.turtle.ITurtleAccess;
 import dan200.computercraft.shared.turtle.core.*;
 import net.minecraft.core.BlockPos;
@@ -231,7 +232,7 @@ public class TurtleCasterEntity extends LivingEntity {
                 case EAST -> relativeMovement = movementDirection.getCounterClockWise();
             }
 
-        turtle.executeCommand(switch (relativeMovement) {
+        var freeCommand = FreeTurtleMoveCommand.wrapAsFree(switch (relativeMovement) {
             case UP -> new TurtleMoveCommand(MoveDirection.UP);
             case DOWN -> new TurtleMoveCommand(MoveDirection.DOWN);
             case NORTH -> new TurtleMoveCommand(MoveDirection.FORWARD);
@@ -239,6 +240,7 @@ public class TurtleCasterEntity extends LivingEntity {
             case WEST -> new TurtleTurnCommand(TurnDirection.LEFT);
             case EAST -> new TurtleTurnCommand(TurnDirection.RIGHT);
         });
+        turtle.executeCommand(freeCommand);
     }
 
 

@@ -12,12 +12,12 @@
     "CircleOpMixins$OpImpetusPosMixin",
     "EntityIotaMixin",
     "PatternRegistryManifestAccessor",
-    "TurtleBrainFix",
-    "TurtleBrainMixin",
-    "TurtleMoveCommandMixin",
     "codec.EntityIotaCodecRedirector",
     "codec.HexPatternCodecRedirector",
-    "codec.TypedIotaCodecRedirector"
+    "codec.TypedIotaCodecRedirector",
+    "turtle.TurtleBrainFix",
+    "turtle.TurtleBrainMixin",
+    "turtle.TurtleMoveCommandMixin"
   ],
   "injectors": {
     "defaultRequire": 1

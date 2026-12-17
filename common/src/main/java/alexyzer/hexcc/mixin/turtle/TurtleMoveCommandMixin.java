@@ -1,4 +1,4 @@
-package alexyzer.hexcc.mixin;
+package alexyzer.hexcc.mixin.turtle;
 
 import alexyzer.hexcc.HexCCConfig;
 import alexyzer.hexcc.computer.StaffUpgrade;

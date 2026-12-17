@@ -1,4 +1,4 @@
-package alexyzer.hexcc.mixin;
+package alexyzer.hexcc.mixin.turtle;
 
 import dan200.computercraft.api.turtle.ITurtleUpgrade;
 import dan200.computercraft.api.turtle.TurtleSide;

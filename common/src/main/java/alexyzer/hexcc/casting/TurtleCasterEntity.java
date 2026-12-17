@@ -253,15 +253,10 @@ public class TurtleCasterEntity extends LivingEntity {
 
     @Override
     public void setHealth(float newHeath) {
-        if (turtle instanceof TurtleBrain actualTurtle) {
-            var fuelConsumption = (int) Math.max(
-                    Math.ceil(
-                            (NOMINAL_HEALTH - newHeath) / HexCCConfig.DUST_FOR_FUEL_RATIO
-                    ), 0
-            );
-            if (!actualTurtle.consumeFuel(fuelConsumption)) {
-                // """die"""
-                var computer = actualTurtle.getOwner().getServerComputer();
+        if (HexCCConfig.TURTLE_HEALTH_EFFECTS && turtle instanceof TurtleBrain turtleBrain) {
+            var healthRatio = Math.clamp(newHeath, 0, NOMINAL_HEALTH) / NOMINAL_HEALTH;
+            if (!(Math.random() <= healthRatio)) {
+                var computer = turtleBrain.getOwner().getServerComputer();
                 if (computer != null) computer.shutdown();
             }
         }

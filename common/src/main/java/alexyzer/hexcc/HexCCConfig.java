@@ -15,4 +15,5 @@ public class HexCCConfig implements ConfigData {
     public static double DUST_FOR_FUEL_RATIO = 0.25;
     public static double MOVEMENT_THRESHOLD = 0.5;
     public static boolean NEEDS_STAFF_TO_CONVERT_MEDIA_TO_FUEL = true;
+    public static boolean TURTLE_HEALTH_EFFECTS = true;
 }

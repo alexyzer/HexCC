@@ -1,5 +1,6 @@
 package alexyzer.hexcc.casting;
 
+import alexyzer.hexcc.HexCCConfig;
 import alexyzer.hexcc.misc.Util;
 import at.petrak.hexcasting.api.casting.ParticleSpray;
 import at.petrak.hexcasting.api.casting.eval.CastResult;
@@ -123,7 +124,7 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
 
     @Override
     protected boolean isVecInRangeEnvironment(Vec3 vec) {
-        return vec.distanceToSqr(turtle.getPosition().getCenter()) <= DEFAULT_AMBIT_RADIUS * DEFAULT_AMBIT_RADIUS + 1.0E-11;
+        return vec.distanceToSqr(turtle.getPosition().getCenter()) <= HexCCConfig.COMPUTER_AMBIT_RADIUS * HexCCConfig.COMPUTER_AMBIT_RADIUS + 1.0E-11;
     }
 
     @Override

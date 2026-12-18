@@ -1,5 +1,6 @@
 package alexyzer.hexcc.casting;
 
+import alexyzer.hexcc.HexCCConfig;
 import alexyzer.hexcc.misc.Util;
 import at.petrak.hexcasting.api.casting.ParticleSpray;
 import at.petrak.hexcasting.api.casting.eval.CastResult;
@@ -100,7 +101,7 @@ public class LivingPocketCastEnv extends CastingEnvironment implements IComputer
 
     @Override
     protected boolean isVecInRangeEnvironment(Vec3 vec) {
-        return vec.distanceToSqr(pocket.getPosition()) <= DEFAULT_AMBIT_RADIUS * DEFAULT_AMBIT_RADIUS + 1.0E-11;
+        return vec.distanceToSqr(pocket.getPosition()) <= HexCCConfig.COMPUTER_AMBIT_RADIUS * HexCCConfig.COMPUTER_AMBIT_RADIUS + 1.0E-11;
     }
 
     @Override

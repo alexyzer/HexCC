@@ -10,8 +10,6 @@ import java.util.List;
 
 public interface IComputerBasedCastEnv {
 
-    double DEFAULT_AMBIT_RADIUS = 16;
-
     Util.DumpableList<String> getRevealBuffer();
 
     Vec3 getPos();

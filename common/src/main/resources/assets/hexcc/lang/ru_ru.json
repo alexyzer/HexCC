@@ -7,5 +7,11 @@
   "text.autoconfig.hexcc.option.PERSIST_STATE": "Сохранять состояние переферии посоха после выключения",
   "text.autoconfig.hexcc.option.REPLENISH_TICKS": "Время в тиках до возобновления лимита исполнения посоха",
   "text.autoconfig.hexcc.option.MAX_CASTS_PER_TICK": "Разрешённое количество вызовов cast() в тик",
-  "text.autoconfig.hexcc.option.STUMBLE_ON_MISHAP": "Истрачивать лимит вызовов cast() при ошибке заклинания"
+  "text.autoconfig.hexcc.option.STUMBLE_ON_MISHAP": "Истрачивать лимит вызовов cast() при ошибке заклинания",
+  "text.autoconfig.hexcc.option.COMPUTER_AMBIT_RADIUS" : "Радиус досягаемости для компьютеров",
+  "text.autoconfig.hexcc.option.NEEDS_STAFF_TO_CONVERT_MEDIA_TO_FUEL" : "Необходимость улучш. посоха для конверсии медиа в топливо",
+  "text.autoconfig.hexcc.option.DUST_FOR_FUEL_RATIO" : "Медиа в пыли необходимое для 1 топлива",
+  "text.autoconfig.hexcc.option.USE_TURTLE_CASTER_ENTITY" : "Использовать исполняющую сущность для черепашек",
+  "text.autoconfig.hexcc.option.TURTLE_HEALTH_EFFECTS" : "Должен ли урон по исп. сущ. влиять на черепашку",
+  "text.autoconfig.hexcc.option.MOVEMENT_THRESHOLD" : "Черта после которой импульс приводит черепашку в движение"
 }

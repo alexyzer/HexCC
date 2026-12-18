@@ -143,7 +143,7 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
 
     @Override
     public List<HeldItemInfo> getPrimaryStacks() {
-        return List.of(new HeldItemInfo(turtle.getInventory().getItem(turtle.getSelectedSlot()), InteractionHand.OFF_HAND));
+        return List.of(new HeldItemInfo(turtle.getInventory().getItem(turtle.getSelectedSlot()), null));
     }
 
     /**

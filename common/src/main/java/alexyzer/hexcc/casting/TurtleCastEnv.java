@@ -13,7 +13,6 @@ import dan200.computercraft.api.turtle.TurtleSide;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -87,7 +86,7 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
 
     @Override
     public MishapEnvironment getMishapEnvironment() {
-        return new NoOpMishapEnv(world, getCastingEntity() instanceof ServerPlayer player ? player : null);
+        return new NoOpMishapEnv(world);
     }
 
     @Override

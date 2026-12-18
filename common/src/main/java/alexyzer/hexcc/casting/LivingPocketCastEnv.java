@@ -85,7 +85,7 @@ public class LivingPocketCastEnv extends CastingEnvironment implements IComputer
 
     @Override
     public MishapEnvironment getMishapEnvironment() {
-        return new NoOpMishapEnv(world, null);
+        return new NoOpMishapEnv(world);
     }
 
     @Override

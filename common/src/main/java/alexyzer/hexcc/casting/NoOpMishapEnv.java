@@ -2,13 +2,11 @@ package alexyzer.hexcc.casting;
 
 import at.petrak.hexcasting.api.casting.eval.MishapEnvironment;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
 
 public class NoOpMishapEnv extends MishapEnvironment {
-    protected NoOpMishapEnv(ServerLevel world, @Nullable ServerPlayer caster) {
-        super(world, caster);
+    protected NoOpMishapEnv(ServerLevel world) {
+        super(world, null);
     }
 
     @Override

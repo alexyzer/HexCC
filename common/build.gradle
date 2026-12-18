@@ -24,4 +24,7 @@ dependencies {
 
     //MoreIotas
     modCompileOnly(rootProject.files("libs/moreiotas-0.1.1-1.21.1-devel-pre-4.jar"))
+
+    //IoticBlocks common
+    modCompileOnly(rootProject.files("libs/ioticblocks-common-${rootProject.iotic_blocks_version}.jar"))
 }

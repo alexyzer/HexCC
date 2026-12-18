@@ -49,6 +49,13 @@ versionRange = "[15.0.130,)"
 ordering = "NONE"
 side = "BOTH"
 
+[[dependencies.hexcc]]
+modId = "ioticblocks"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
+
 [[mixins]]
 config = "hexcc.mixins.json"
 

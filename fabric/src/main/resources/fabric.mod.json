@@ -39,6 +39,7 @@
     "cloth-config": "*"
   },
   "suggests": {
-    "modmenu": "*"
+    "modmenu": "*",
+    "ioticblocks": "*"
   }
 }

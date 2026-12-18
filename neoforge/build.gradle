@@ -57,6 +57,9 @@ dependencies {
     //HexCasting neoforge
     implementation(rootProject.files("libs/hexcasting-neoforge-$rootProject.minecraft_version-${rootProject.hexcasting_version}.jar"))
 
+    //IoticBlocks neoforge
+    modCompileOnly(rootProject.files("libs/ioticblocks-neoforge-${rootProject.iotic_blocks_version}.jar"))
+
     //HexCasting dependencies
     modRuntimeOnly("at.petra-k:paucal:$rootProject.paucal_version+$rootProject.minecraft_version-neoforge")
     modRuntimeOnly("vazkii.patchouli:Patchouli:1.21.1-$rootProject.patchouli_version-NEOFORGE-SNAPSHOT")
@@ -115,6 +118,7 @@ modrinth {
         required.project "hex-casting"
         required.version "cc-tweaked", rootProject.required_cc_version
         required.project "cloth-config"
+        optional.project "ioticblocks"
     }
     changelog = publish_changelog
 }

@@ -186,10 +186,9 @@ public class TurtleCasterEntity extends LivingEntity {
 
     @Override
     public float getYRot() {
-        if (turtle instanceof TurtleBrain actualTurtle) {
-            return actualTurtle.getVisualYaw(0);
-        }
-        return 0;
+        return turtle instanceof TurtleBrain turtleBrain
+                ? turtleBrain.getVisualYaw(0)
+                : turtle != null ? turtle.getDirection().toYRot() : 0;
     }
 
     @Override
@@ -224,15 +223,15 @@ public class TurtleCasterEntity extends LivingEntity {
         return turtle != null ? getLookAngle(turtle) : Util.SOUTH;
     }
 
+
     //Override motion access
 
     @Override
     public @NotNull Vec3 getDeltaMovement() {
-        if (turtle instanceof TurtleBrain actualTurtle) {
-            //Computes inverted offset from start to end of the tick. Offset is negative, float argument is partial tick.
-            return actualTurtle.getRenderOffset(0).subtract(actualTurtle.getRenderOffset(1));
-        }
-        return Vec3.ZERO;
+        return turtle instanceof TurtleBrain turtleBrain
+                //Computes inverted offset from start to end of the tick. Offset is negative, float argument is partial tick.
+                ? turtleBrain.getRenderOffset(0).subtract(turtleBrain.getRenderOffset(1))
+                : Vec3.ZERO;
     }
 
     @Override

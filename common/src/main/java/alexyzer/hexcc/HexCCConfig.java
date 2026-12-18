@@ -3,6 +3,7 @@ package alexyzer.hexcc;
 import me.shedaniel.autoconfig.ConfigData;
 import me.shedaniel.autoconfig.annotation.Config;
 
+@SuppressWarnings("CanBeFinal")
 @Config(name = HexCC.MOD_ID)
 public class HexCCConfig implements ConfigData {
     public static boolean ALLOW_UNKNOWN_IOTAS = false;

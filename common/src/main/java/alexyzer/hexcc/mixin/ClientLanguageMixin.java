@@ -55,7 +55,7 @@ public abstract class ClientLanguageMixin {
     private static boolean wrapIterator(
             Iterator<String> instance, Operation<Boolean> original,
             //Using ordinal to combat differing mappings on different architectures
-            @Local(ordinal = 0) List<String> languages,
+            @Local(ordinal = 0, argsOnly = true) List<String> languages,
             @Local(ordinal = 0) Map<String, String> translations,
             @Local(ordinal = 0) String language
     ) {

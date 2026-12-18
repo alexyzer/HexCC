@@ -40,10 +40,11 @@ public class LuaIotaCodecs {
                     var iotaList = listIota.getList();
                     var luaList = luaOps.listBuilder();
 
-                    iotaList.foreach(iota -> {
-                        luaList.add(iota, this::encode);
-                    });
+                    iotaList.foreach(iota ->
+                            luaList.add(iota, this::encode)
+                    );
 
+                    //noinspection OptionalGetWithoutIsPresent
                     luaValue = luaList.build(luaOps.empty()).resultOrPartial().get();
                 }
                 case Vec3Iota vecIota -> {
@@ -127,9 +128,9 @@ public class LuaIotaCodecs {
 
                         var iotaList = new TreeList.TreeListBuilder<Iota>();
                         var result = luaOps.getList(input).<Pair<Iota, T>>map(forEach -> {
-                            forEach.accept(elem -> {
-                                iotaList.addOne(decode(luaOps, elem).resultOrPartial().map(Pair::getFirst).orElseGet(GarbageIota::new));
-                            });
+                            forEach.accept(elem ->
+                                    iotaList.addOne(decode(luaOps, elem).resultOrPartial().map(Pair::getFirst).orElseGet(GarbageIota::new))
+                            );
                             return Pair.of(new ListIota(iotaList.result()), null);
                         });
 

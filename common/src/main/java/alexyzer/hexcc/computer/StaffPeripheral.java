@@ -342,7 +342,7 @@ public class StaffPeripheral implements IPeripheral {
         );
     }
 
-    static Mishap.Context NULL_MISHAP_CTX = new Mishap.Context(null, null);
+    static final Mishap.Context NULL_MISHAP_CTX = new Mishap.Context(null, null);
     public void doMishap(Mishap mishap) throws LuaException {
 
         cast$exhaust();
@@ -388,7 +388,6 @@ public class StaffPeripheral implements IPeripheral {
      * Useful for methods that don't need the result of {@code task}.
      *
      * @param task task to execute on main thread.
-     * @return
      */
     public MethodResult doMainThreadTask(Callable<Void> task, ILuaContext lua) throws LuaException {
         synchronized (needsWait) {

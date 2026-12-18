@@ -14,9 +14,7 @@ public abstract class IStringIotaProvider<I extends Iota> {
 
     public abstract @Nullable String tryRead(Iota iota);
 
-    public int getPriority() {
-        return 1000;
-    }
+    public abstract int getPriority();
 
     public static final IStringIotaProvider<EntityIota> ENTITY_NAME = new IStringIotaProvider<>() {
         private static final UUID NULL = new UUID(0, 0);

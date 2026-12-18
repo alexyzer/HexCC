@@ -15,6 +15,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.SimpleResourceReloadListener;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -32,9 +33,6 @@ public final class HexCCFabric implements ModInitializer {
         // This code runs as soon as Minecraft is in a mod-load-ready state.
         // However, some things (like resources) may still be uninitialized.
         // Proceed with mild caution.
-
-        // Run our common setup.
-        HexCC.onCommonSetup();
 
         Registry.register(
                 BuiltInRegistries.DATA_COMPONENT_TYPE,
@@ -83,5 +81,8 @@ public final class HexCCFabric implements ModInitializer {
             }
         });
         ServerLifecycleEvents.SERVER_STOPPING.register(HexCC::onServerStopping);
+
+        // Run our common setup.
+        HexCC.onCommonSetup(FabricLoader.getInstance()::isModLoaded);
     }
 }

@@ -21,4 +21,7 @@ dependencies {
 
     //Cloth Config common
     modCompileOnly("me.shedaniel.cloth:cloth-config:$rootProject.cloth_config_version")
+
+    //MoreIotas
+    modCompileOnly(rootProject.files("libs/moreiotas-0.1.1-1.21.1-devel-pre-4.jar"))
 }

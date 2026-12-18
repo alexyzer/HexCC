@@ -29,7 +29,6 @@ public class CircleOpMixins {
                 cir.setReturnValue(List.of(new Vec3Iota(
                         computerCastEnv.getPos()
                 )));
-                cir.cancel();
             }
         }
     }
@@ -46,7 +45,6 @@ public class CircleOpMixins {
                 cir.setReturnValue(List.of(new Vec3Iota(
                         computerCastEnv.getDir()
                 )));
-                cir.cancel();
             }
         }
     }

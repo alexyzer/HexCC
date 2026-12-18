@@ -12,9 +12,7 @@ public class LanguageMixin {
 
     @Inject(method = "getInstance", at = @At("HEAD"), cancellable = true)
     private static void getInstance(CallbackInfoReturnable<Language> cir) {
-        if (LanguageWorkaround.useClientEnglish.get()) {
+        if (LanguageWorkaround.useClientEnglish.get())
             cir.setReturnValue(LanguageWorkaround.CLIENT_ENGLISH);
-            cir.cancel();
-        }
     }
 }

@@ -41,10 +41,8 @@ public class EntityIotaMixin implements EntityIotaHexCCAccess {
             var frame = StaffPeripheral.MethodFrame.getCurrent();
             if (frame != null && frame.vm.getEnv() instanceof TurtleCastEnv turtleEnv) {
                 var turtleCaster = turtleEnv.castingEntity;
-                if (entityId == turtleCaster.getUUID()) {
+                if (entityId == turtleCaster.getUUID())
                     cir.setReturnValue(turtleCaster);
-                    cir.cancel();
-                }
             }
         }
     }

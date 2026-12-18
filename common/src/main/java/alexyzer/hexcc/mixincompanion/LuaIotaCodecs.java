@@ -141,7 +141,15 @@ public class LuaIotaCodecs {
                         return result;
                     }
                 }
-                case String string -> iota = IStringIotaProvider.INSTANCE.createStringIota(string);
+                case String string -> {
+                    var iotaResult = IStringIotaProvider.INSTANCE.createStringIota(string);
+                    if (iotaResult.isError())
+                        errorMessageSupplier = ((DataResult.Error<?>) iotaResult).messageSupplier();
+
+                    iota = iotaResult.hasResultOrPartial()
+                            ? iotaResult.getPartialOrThrow()
+                            : new GarbageIota();
+                }
                 case null -> iota = new NullIota();
                 case ObjectUtils.Null nil -> iota = new NullIota();
                 case Number num -> iota = new DoubleIota(num.doubleValue());

@@ -3,6 +3,7 @@ package alexyzer.hexcc.misc;
 import alexyzer.hexcc.mixincompanion.EntityIotaHexCCAccess;
 import at.petrak.hexcasting.api.casting.iota.EntityIota;
 import at.petrak.hexcasting.api.casting.iota.Iota;
+import com.mojang.serialization.DataResult;
 import it.unimi.dsi.fastutil.objects.ObjectArraySet;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
@@ -11,20 +12,25 @@ import java.util.UUID;
 
 public abstract class IStringIotaProvider<I extends Iota> {
 
-    public abstract I createStringIota(String string);
+    public abstract DataResult<I> createStringIota(String string);
 
     public abstract @Nullable String tryRead(Iota iota);
 
     public abstract int getPriority();
 
     public static final IStringIotaProvider<EntityIota> ENTITY_NAME = new IStringIotaProvider<>() {
-        private static final UUID NULL = new UUID(0, 0);
+        public static final UUID NULL = new UUID(0, 0);
+        public static final int MAX_SIZE = 128;
 
         @Override
-        public EntityIota createStringIota(String string) {
-            var iota = new EntityIota(NULL, Component.literal(string));
-            ((EntityIotaHexCCAccess) iota).hexcc$setArtificial(true);
-            return iota;
+        public DataResult<EntityIota> createStringIota(String string) {
+            if (string.length() <= MAX_SIZE) {
+                var iota = new EntityIota(NULL, Component.literal(string));
+                ((EntityIotaHexCCAccess) iota).hexcc$setArtificial(true);
+                return DataResult.success(iota);
+            } else {
+                return DataResult.error(() -> "String too large");
+            }
         }
 
         @Override

@@ -1,10 +1,7 @@
 package alexyzer.hexcc.mixincompanion;
 
 import alexyzer.hexcc.HexCCConfig;
-import alexyzer.hexcc.misc.IotaPermit;
-import alexyzer.hexcc.misc.IotaSerialization;
-import alexyzer.hexcc.misc.LuaOps;
-import alexyzer.hexcc.misc.Util;
+import alexyzer.hexcc.misc.*;
 import at.petrak.hexcasting.api.casting.iota.*;
 import at.petrak.hexcasting.api.casting.math.HexDir;
 import at.petrak.hexcasting.api.casting.math.HexPattern;
@@ -52,6 +49,12 @@ public class LuaIotaCodecs {
                     luaValue = Map.of("x", vec.x, "y", vec.y, "z", vec.z);
                 }
                 case Iota otherIota -> {
+                    var possibleString = IStringIotaProvider.INSTANCE.tryRead(otherIota);
+                    if (possibleString != null) {
+                        luaValue = possibleString;
+                        break;
+                    }
+
                     var iotaType = otherIota.getType();
                     var luaIota = ((MapCodec<Iota>) iotaType.codec()).encode(otherIota, luaOps, luaOps.mapBuilder());
 
@@ -138,6 +141,7 @@ public class LuaIotaCodecs {
                         return result;
                     }
                 }
+                case String string -> iota = IStringIotaProvider.INSTANCE.createStringIota(string);
                 case null -> iota = new NullIota();
                 case ObjectUtils.Null nil -> iota = new NullIota();
                 case Number num -> iota = new DoubleIota(num.doubleValue());

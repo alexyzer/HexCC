@@ -219,11 +219,9 @@ public class TurtleCasterEntity extends LivingEntity {
         return new Vec3(x, 0, z);
     }
 
-    private static final Vec3 NORTH = new Vec3(0, 0, 1);
-
     @Override
     public @NotNull Vec3 getLookAngle() {
-        return turtle != null ? getLookAngle(turtle) : NORTH;
+        return turtle != null ? getLookAngle(turtle) : Util.SOUTH;
     }
 
     //Override motion access

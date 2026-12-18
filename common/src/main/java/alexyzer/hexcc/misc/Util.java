@@ -16,6 +16,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -179,4 +180,6 @@ public class Util {
         else
             return z >= 0 ? Direction.SOUTH : Direction.NORTH;
     }
+
+    public static final Vec3 SOUTH = new Vec3(0, 0, 1);
 }

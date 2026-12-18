@@ -49,7 +49,7 @@ public class LivingPocketCastEnv extends CastingEnvironment implements IComputer
     @Override
     public Vec3 getDir() {
         var entity = pocket.getEntity();
-        return entity != null ? entity.getLookAngle() : new Vec3(0, 0, 1); //South
+        return entity != null ? entity.getLookAngle() : Util.SOUTH;
     }
 
     public @Nullable OperatorSideEffect.DoMishap getLastMishap() {

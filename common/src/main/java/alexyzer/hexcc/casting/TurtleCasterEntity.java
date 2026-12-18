@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -76,10 +77,7 @@ public class TurtleCasterEntity extends LivingEntity {
 
     //Redirect position access
 
-    @Override
-    public @NotNull Vec3 position() {
-        if (turtle == null) return Vec3.ZERO;
-
+    public static @NotNull Vec3 position(ITurtleAccess turtle) {
         double ox = 0.5;
         double oz = 0.5;
         if (turtle instanceof TurtleBrain turtleBrain) {
@@ -94,6 +92,11 @@ public class TurtleCasterEntity extends LivingEntity {
                 (double) turtlePos.getY() + GROUND_OFFSET,
                 (double) turtlePos.getZ() + oz
         );
+    }
+
+    @Override
+    public @NotNull Vec3 position() {
+        return turtle != null ? position(turtle) : Vec3.ZERO;
     }
 
     @Override
@@ -205,6 +208,23 @@ public class TurtleCasterEntity extends LivingEntity {
         }
     }
 
+    public static @NotNull Vec3 getLookAngle(ITurtleAccess turtle) {
+        float YRot = turtle instanceof TurtleBrain turtleBrain
+                ? turtleBrain.getVisualYaw(0)
+                : turtle.getDirection().toYRot();
+
+        var YRotRads = -YRot * (float) Math.PI / 180;
+        var x = Mth.sin(YRotRads);
+        var z = Mth.cos(YRotRads);
+        return new Vec3(x, 0, z);
+    }
+
+    private static final Vec3 NORTH = new Vec3(0, 0, 1);
+
+    @Override
+    public @NotNull Vec3 getLookAngle() {
+        return turtle != null ? getLookAngle(turtle) : NORTH;
+    }
 
     //Override motion access
 

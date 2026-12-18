@@ -49,12 +49,12 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
 
     @Override
     public Vec3 getPos() {
-        return castingEntity.position();
+        return TurtleCasterEntity.position(turtle);
     }
 
     @Override
     public Vec3 getDir() {
-        return castingEntity.getLookAngle();
+        return TurtleCasterEntity.getLookAngle(turtle);
     }
 
     public @Nullable OperatorSideEffect.DoMishap getLastMishap() {

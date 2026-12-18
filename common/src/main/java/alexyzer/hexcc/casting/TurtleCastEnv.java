@@ -102,7 +102,7 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
         var rightUpgrade = turtle.getUpgradeHandle(TurtleSide.RIGHT);
         items[1] = rightUpgrade != null ? rightUpgrade.getItem() : ItemStack.EMPTY;
 
-        for (int i = 0; i < 16; i++) items[i+2] = turtleInventory.getItem(i);
+        for (int i = 0; i < 16; i++) items[i + 2] = turtleInventory.getItem(i);
 
         try {
             return Util.extractMediaFromInventory(
@@ -146,9 +146,25 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
         return List.of(new HeldItemInfo(turtle.getInventory().getItem(turtle.getSelectedSlot()), InteractionHand.OFF_HAND));
     }
 
+    /**
+     * @see CastingEnvironment#replaceItemForPlayer
+     **/
     @Override
-    public boolean replaceItem(Predicate<ItemStack> predicate, ItemStack itemStack, @Nullable InteractionHand interactionHand) {
-        //TODO
+    public boolean replaceItem(Predicate<ItemStack> stackOk, ItemStack replaceWith, @Nullable InteractionHand ignoredHand) {
+        var items = turtle.getInventory();
+        var selectedSlot = turtle.getSelectedSlot();
+
+        for (var i = items.getContainerSize() - 1; i >= 0; i--)
+            if (i != selectedSlot && stackOk.test(items.getItem(i))) {
+                items.setItem(i, replaceWith);
+                return true;
+            }
+
+        if (stackOk.test(items.getItem(selectedSlot))) {
+            items.setItem(selectedSlot, replaceWith);
+            return true;
+        }
+
         return false;
     }
 

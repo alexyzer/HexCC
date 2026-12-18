@@ -82,6 +82,8 @@ processResources {
     filesMatching('META-INF/neoforge.mods.toml') {
         expand version: inputs.properties.version
     }
+
+    from(project(":common").file("src/main/resources/hexcc.png")) { into("") }
 }
 
 shadowJar {

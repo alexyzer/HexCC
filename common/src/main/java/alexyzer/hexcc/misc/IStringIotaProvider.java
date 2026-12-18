@@ -3,6 +3,7 @@ package alexyzer.hexcc.misc;
 import alexyzer.hexcc.mixincompanion.EntityIotaHexCCAccess;
 import at.petrak.hexcasting.api.casting.iota.EntityIota;
 import at.petrak.hexcasting.api.casting.iota.Iota;
+import it.unimi.dsi.fastutil.objects.ObjectArraySet;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
@@ -42,8 +43,22 @@ public abstract class IStringIotaProvider<I extends Iota> {
     };
 
     public static IStringIotaProvider<?> INSTANCE = ENTITY_NAME;
+    public static final ObjectArraySet<IStringIotaProvider<?>> ALL_PROVIDERS = new ObjectArraySet<>();
+
+    static {
+        ALL_PROVIDERS.add(ENTITY_NAME);
+    }
 
     public static void suggest(IStringIotaProvider<?> provider) {
+        ALL_PROVIDERS.add(provider);
         if (provider.getPriority() > INSTANCE.getPriority()) INSTANCE = provider;
+    }
+
+    public static @Nullable String allTryRead(Iota iota) {
+        for (IStringIotaProvider<?> provider : ALL_PROVIDERS) {
+            var possibleString = provider.tryRead(iota);
+            if (possibleString != null) return possibleString;
+        }
+        return null;
     }
 }

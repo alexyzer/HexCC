@@ -49,7 +49,7 @@ public class LuaIotaCodecs {
                     luaValue = Map.of("x", vec.x, "y", vec.y, "z", vec.z);
                 }
                 case Iota otherIota -> {
-                    var possibleString = IStringIotaProvider.INSTANCE.tryRead(otherIota);
+                    var possibleString = IStringIotaProvider.allTryRead(otherIota);
                     if (possibleString != null) {
                         luaValue = possibleString;
                         break;

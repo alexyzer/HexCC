@@ -108,6 +108,7 @@ modrinth {
         required.version "cc-tweaked", rootProject.required_cc_version
         required.project "cloth-config"
         required.project "fabric-api"
+        optional.project "moreiotas"
         optional.project "ioticblocks"
         optional.project "modmenu"
     }

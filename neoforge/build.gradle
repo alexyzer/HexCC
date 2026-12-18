@@ -118,6 +118,7 @@ modrinth {
         required.project "hex-casting"
         required.version "cc-tweaked", rootProject.required_cc_version
         required.project "cloth-config"
+        optional.project "moreiotas"
         optional.project "ioticblocks"
     }
     changelog = publish_changelog

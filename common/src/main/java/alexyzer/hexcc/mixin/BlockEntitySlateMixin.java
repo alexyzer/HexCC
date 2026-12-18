@@ -1,6 +1,6 @@
 package alexyzer.hexcc.mixin;
 
-import alexyzer.hexcc.computer.IotaHolderPeripheral.IIotaHolder;
+import alexyzer.hexcc.computer.IotaHolderPeripheral.HexCCIotaHolder;
 import at.petrak.hexcasting.api.block.HexBlockEntity;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.NullIota;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(BlockEntitySlate.class)
-public abstract class BlockEntitySlateMixin implements IIotaHolder {
+public abstract class BlockEntitySlateMixin implements HexCCIotaHolder {
     @Shadow
     public @Nullable HexPattern pattern;
 

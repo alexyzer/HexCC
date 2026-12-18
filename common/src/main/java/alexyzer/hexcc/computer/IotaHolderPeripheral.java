@@ -2,6 +2,7 @@ package alexyzer.hexcc.computer;
 
 import alexyzer.hexcc.HexCC;
 import alexyzer.hexcc.misc.IotaSerialization;
+import at.petrak.hexcasting.api.addldata.ADIotaHolder;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import dan200.computercraft.api.lua.LuaException;
 import dan200.computercraft.api.lua.LuaFunction;
@@ -27,18 +28,40 @@ public class IotaHolderPeripheral implements GenericPeripheral {
     }
 
     @LuaFunction(value = "readIota", mainThread = true)
-    public static Object lua$readIota(IIotaHolder iotaHolder) throws LuaException {
-        return IotaSerialization.serialize(iotaHolder.hexcc$readIota());
+    public static Object lua$readIota(ADIotaHolder iotaHolder) throws LuaException {
+        var iota = iotaHolder.readIota();
+        if (iota == null) throw new LuaException("No iota is available to read");
+        return IotaSerialization.serialize(iota);
     }
 
     @LuaFunction(value = "writeIota", mainThread = true)
-    public static void lua$writeIota(IIotaHolder iotaHolder, Object luaIota) throws LuaException {
+    public static void lua$writeIota(ADIotaHolder iotaHolder, Object luaIota) {
         var level = (ServerLevel) ((BlockEntity) iotaHolder).getLevel();
         var iota = IotaSerialization.deserialize(luaIota, level, true, 0);
-        iotaHolder.hexcc$writeIota(iota);
+        iotaHolder.writeIota(iota, false);
     }
 
-    public interface IIotaHolder {
+    @LuaFunction(value = "readIota", mainThread = true)
+    public static Object lua$readIota(HexCCIotaHolder iotaHolder) throws LuaException {
+        if (iotaHolder instanceof ADIotaHolder adIotaHolder) {
+            return lua$readIota(adIotaHolder);
+        } else {
+            return IotaSerialization.serialize(iotaHolder.hexcc$readIota());
+        }
+    }
+
+    @LuaFunction(value = "writeIota", mainThread = true)
+    public static void lua$writeIota(HexCCIotaHolder iotaHolder, Object luaIota) throws LuaException {
+        if (iotaHolder instanceof ADIotaHolder adIotaHolder) {
+            lua$writeIota(adIotaHolder, luaIota);
+        } else {
+            var level = (ServerLevel) ((BlockEntity) iotaHolder).getLevel();
+            var iota = IotaSerialization.deserialize(luaIota, level, true, 0);
+            iotaHolder.hexcc$writeIota(iota);
+        }
+    }
+
+    public interface HexCCIotaHolder {
         Iota hexcc$readIota() throws LuaException;
         void hexcc$writeIota(Iota iota) throws LuaException;
     }

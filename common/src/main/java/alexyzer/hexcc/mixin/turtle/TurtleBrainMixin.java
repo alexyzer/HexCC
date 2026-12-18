@@ -3,7 +3,6 @@ package alexyzer.hexcc.mixin.turtle;
 import alexyzer.hexcc.HexCCConfig;
 import alexyzer.hexcc.casting.TurtleCastEnv;
 import alexyzer.hexcc.computer.StaffUpgrade;
-import alexyzer.hexcc.misc.Util;
 import at.petrak.hexcasting.api.misc.MediaConstants;
 import dan200.computercraft.api.turtle.ITurtleAccess;
 import dan200.computercraft.api.turtle.ITurtleUpgrade;
@@ -41,10 +40,6 @@ public abstract class TurtleBrainMixin {
                  getUpgrade(TurtleSide.LEFT) instanceof StaffUpgrade ||
                  getUpgrade(TurtleSide.RIGHT) instanceof StaffUpgrade
         ) {
-            var turtleInventory = getInventory();
-            var containerSize = turtleInventory.getContainerSize();
-            var items = Util.getItems(turtleInventory);
-
             var fuelQuota = consumption - getFuelLevel();
             var fuelQuotaInMedia = Math.max(0, (long) Math.ceil(
                     (double) fuelQuota * HexCCConfig.DUST_FOR_FUEL_RATIO * MediaConstants.DUST_UNIT

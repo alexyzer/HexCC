@@ -17,4 +17,5 @@ public class HexCCConfig implements ConfigData {
     public static boolean NEEDS_STAFF_TO_CONVERT_MEDIA_TO_FUEL = true;
     public static boolean TURTLE_HEALTH_EFFECTS = true;
     public static double COMPUTER_AMBIT_RADIUS = 16;
+    public static final boolean USE_TURTLE_CASTER_ENTITY = true;
 }

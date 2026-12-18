@@ -27,13 +27,15 @@ import java.util.function.Predicate;
 public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedCastEnv {
 
     public final ITurtleAccess turtle;
-    public final TurtleCasterEntity castingEntity;
+    public final @Nullable TurtleCasterEntity castingEntity;
     public FrozenPigment pigment = FrozenPigment.DEFAULT.get();
 
     public TurtleCastEnv(ITurtleAccess turtle) {
         super((ServerLevel) turtle.getLevel());
         this.turtle = turtle;
-        this.castingEntity = new TurtleCasterEntity(turtle, turtle.getLevel());
+        this.castingEntity = HexCCConfig.USE_TURTLE_CASTER_ENTITY
+                ? new TurtleCasterEntity(turtle, turtle.getLevel())
+                : null;
     }
 
 

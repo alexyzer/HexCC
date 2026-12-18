@@ -1,6 +1,7 @@
 package alexyzer.hexcc;
 
 import alexyzer.hexcc.computer.HexLib;
+import alexyzer.hexcc.computer.IotaHolderPeripheral;
 import alexyzer.hexcc.misc.IotaPermit;
 import alexyzer.hexcc.optional.MoreIotasIntegration;
 import com.mojang.logging.LogUtils;
@@ -21,6 +22,7 @@ public final class HexCC {
         AutoConfig.register(HexCCConfig.class, Toml4jConfigSerializer::new);
         IotaPermit.BuiltInValidators.register();
         ComputerCraftAPI.registerAPIFactory(computer -> HexLib.INSTANCE);
+        ComputerCraftAPI.registerGenericSource(new IotaHolderPeripheral());
 
         if (isModLoaded.apply("moreiotas"))
             MoreIotasIntegration.init();

@@ -8,6 +8,7 @@
     "LanguageMixin"
   ],
   "mixins": [
+    "BlockEntitySlateMixin",
     "CircleOpMixins$OpImpetusDirMixin",
     "CircleOpMixins$OpImpetusPosMixin",
     "EntityIotaMixin",

@@ -92,8 +92,7 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
         return turtle.getPosition().getCenter();
     }
 
-    @Override
-    protected long extractMediaEnvironment(long cost, boolean simulate) {
+    public static long extractTurtleMedia(ITurtleAccess turtle, long cost, boolean simulate) {
         var turtleInventory = turtle.getInventory();
         var items = new ItemStack[18];
 
@@ -115,6 +114,11 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
             if (leftUpgrade != null) leftUpgrade.setItem(items[0]);
             if (rightUpgrade != null) rightUpgrade.setItem(items[1]);
         }
+    }
+
+    @Override
+    protected long extractMediaEnvironment(long cost, boolean simulate) {
+        return extractTurtleMedia(turtle, cost, simulate);
     }
 
     @Override

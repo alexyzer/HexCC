@@ -1,9 +1,11 @@
 package alexyzer.hexcc.mixin.turtle;
 
 import alexyzer.hexcc.HexCCConfig;
+import alexyzer.hexcc.casting.TurtleCastEnv;
 import alexyzer.hexcc.computer.StaffUpgrade;
 import alexyzer.hexcc.misc.Util;
 import at.petrak.hexcasting.api.misc.MediaConstants;
+import dan200.computercraft.api.turtle.ITurtleAccess;
 import dan200.computercraft.api.turtle.ITurtleUpgrade;
 import dan200.computercraft.api.turtle.TurtleSide;
 import dan200.computercraft.shared.turtle.core.TurtleBrain;
@@ -48,27 +50,13 @@ public abstract class TurtleBrainMixin {
                     (double) fuelQuota * HexCCConfig.DUST_FOR_FUEL_RATIO * MediaConstants.DUST_UNIT
             ));
 
-            var costLeftSimulated = Util.extractMediaFromInventory(
-                    items,
-                    fuelQuotaInMedia,
-                    false,
-                    true,
-                    null,
-                    containerSize
-            );
+            var costLeftSimulated = TurtleCastEnv.extractTurtleMedia((ITurtleAccess) this, fuelQuotaInMedia, true);
             if (costLeftSimulated > 0)
                 //Cannot help here with media, aborting
                 return;
 
             //Actually extract
-            var costLeft = Util.extractMediaFromInventory(
-                    items,
-                    fuelQuotaInMedia,
-                    false,
-                    false,
-                    null,
-                    containerSize
-            );
+            var costLeft = TurtleCastEnv.extractTurtleMedia((ITurtleAccess) this, fuelQuotaInMedia, false);
             //Also consume the remaining fuel
             setFuelLevel(0);
 

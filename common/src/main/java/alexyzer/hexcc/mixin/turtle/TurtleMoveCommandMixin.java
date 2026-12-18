@@ -1,8 +1,8 @@
 package alexyzer.hexcc.mixin.turtle;
 
 import alexyzer.hexcc.HexCCConfig;
+import alexyzer.hexcc.casting.TurtleCastEnv;
 import alexyzer.hexcc.computer.StaffUpgrade;
-import alexyzer.hexcc.misc.Util;
 import alexyzer.hexcc.mixincompanion.FreeTurtleMoveCommand;
 import at.petrak.hexcasting.api.misc.MediaConstants;
 import dan200.computercraft.api.turtle.ITurtleAccess;
@@ -28,17 +28,7 @@ public abstract class TurtleMoveCommandMixin implements FreeTurtleMoveCommand {
             var fuelQuotaInMedia = Math.max(0, (long) Math.ceil(
                     HexCCConfig.DUST_FOR_FUEL_RATIO * MediaConstants.DUST_UNIT
             ));
-
-            var turtleInventory = turtle.getInventory();
-            var costLeftSimulated = Util.extractMediaFromInventory(
-                    Util.getItems(turtleInventory),
-                    fuelQuotaInMedia,
-                    false,
-                    true,
-                    null,
-                    turtleInventory.getContainerSize()
-            );
-
+            var costLeftSimulated = TurtleCastEnv.extractTurtleMedia(turtle, fuelQuotaInMedia, true);
             if (costLeftSimulated <= 0) fuelLevel = 1;
         }
         return fuelLevel;

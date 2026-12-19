@@ -3,7 +3,6 @@ package alexyzer.hexcc.computer;
 import alexyzer.hexcc.HexCC;
 import alexyzer.hexcc.misc.IotaSerialization;
 import at.petrak.hexcasting.api.addldata.ADIotaHolder;
-import at.petrak.hexcasting.api.casting.iota.Iota;
 import dan200.computercraft.api.lua.LuaException;
 import dan200.computercraft.api.lua.LuaFunction;
 import dan200.computercraft.api.peripheral.GenericPeripheral;
@@ -36,29 +35,5 @@ public class IotaHolderPeripheral implements GenericPeripheral {
     public static void lua$writeIota(ADIotaHolder iotaHolder, Object luaIota) {
         var iota = IotaSerialization.deserialize(luaIota, true, 0);
         iotaHolder.writeIota(iota, false);
-    }
-
-    @LuaFunction(value = "readIota", mainThread = true)
-    public static Object lua$readIota(HexCCIotaHolder iotaHolder) throws LuaException {
-        if (iotaHolder instanceof ADIotaHolder adIotaHolder) {
-            return lua$readIota(adIotaHolder);
-        } else {
-            return IotaSerialization.serialize(iotaHolder.hexcc$readIota());
-        }
-    }
-
-    @LuaFunction(value = "writeIota", mainThread = true)
-    public static void lua$writeIota(HexCCIotaHolder iotaHolder, Object luaIota) throws LuaException {
-        if (iotaHolder instanceof ADIotaHolder adIotaHolder) {
-            lua$writeIota(adIotaHolder, luaIota);
-        } else {
-            var iota = IotaSerialization.deserialize(luaIota, true, 0);
-            iotaHolder.hexcc$writeIota(iota);
-        }
-    }
-
-    public interface HexCCIotaHolder {
-        Iota hexcc$readIota() throws LuaException;
-        void hexcc$writeIota(Iota iota) throws LuaException;
     }
 }

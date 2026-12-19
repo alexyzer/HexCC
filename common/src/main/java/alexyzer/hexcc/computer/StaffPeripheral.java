@@ -210,16 +210,10 @@ public class StaffPeripheral implements IPeripheral {
     }
 
     @LuaFunction("setStack")
-    @SuppressWarnings("unchecked")
     public final MethodResult lua$setStack(Map<?, ?> luaIotasSeq, ILuaContext lua) throws LuaException {
         return doMainThreadTask(() -> {
-            var stack = new TreeList.TreeListBuilder<Iota>();
-
-            LuaOps.TableSpliterator.create((Map<Object, Object>) luaIotasSeq)
-                    .forEachRemaining(luaIota ->
-                            stack.addOne(deserializeIota(luaIota)));
-
-            setStack(stack.result(), lua);
+            var stack = deserializeIotaSequence(luaIotasSeq);
+            setStack(stack, lua);
             return null;
         }, lua);
     }
@@ -412,9 +406,44 @@ public class StaffPeripheral implements IPeripheral {
         return IotaSerialization.serialize(iota);
     }
 
-    public Iota deserializeIota(Object iotaRepresentable) {
-        var iota = IotaSerialization.deserialize(iotaRepresentable, true, totalStackSize);
-        return IotaPermit.validateIota(iota, vm.getEnv().getWorld());
+    @SuppressWarnings("unchecked")
+    public TreeList<Iota> deserializeIotaSequence(Map<?, ?> luaIotas) throws LuaException {
+        try {
+            var list = new TreeList.TreeListBuilder<Iota>();
+            var stackSize = totalStackSize;
+
+            var captor = new Consumer<>() {
+                private Object v;
+
+                @Override
+                public void accept(Object o) {
+                    this.v = o;
+                }
+            };
+            var spliterator = LuaOps.TableSpliterator.create((Map<Object, Object>) luaIotas);
+
+            while (spliterator.tryAdvance(captor)) {
+                var v = captor.v;
+
+                var iota = IotaSerialization.deserialize(v, true, stackSize);
+                stackSize += iota.size();
+                list.addOne(iota);
+
+            }
+
+            return list.result();
+        } catch (IotaSerialization.DeserializationLimitException e) {
+            throw new LuaException(e.getMessage());
+        }
+    }
+
+    public Iota deserializeIota(Object iotaRepresentable) throws LuaException {
+        try {
+            var iota = IotaSerialization.deserialize(iotaRepresentable, true, totalStackSize);
+            return IotaPermit.validateIota(iota, vm.getEnv().getWorld());
+        } catch (IotaSerialization.DeserializationLimitException e) {
+            throw new LuaException(e.getMessage());
+        }
     }
 
     public void recalculateStackSize() {

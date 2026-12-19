@@ -32,8 +32,12 @@ public class IotaHolderPeripheral implements GenericPeripheral {
     }
 
     @LuaFunction(value = "writeIota", mainThread = true)
-    public static void lua$writeIota(ADIotaHolder iotaHolder, Object luaIota) {
-        var iota = IotaSerialization.deserialize(luaIota, true, 0);
-        iotaHolder.writeIota(iota, false);
+    public static void lua$writeIota(ADIotaHolder iotaHolder, Object luaIota) throws LuaException {
+        try {
+            var iota = IotaSerialization.deserialize(luaIota, true, 0);
+            iotaHolder.writeIota(iota, false);
+        } catch (IotaSerialization.DeserializationLimitException e) {
+            throw new LuaException(e.getMessage());
+        }
     }
 }

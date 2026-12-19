@@ -15,7 +15,7 @@ public class IotaSerialization {
         return contextFrames.get().peek();
     }
 
-    public static Iota deserialize(Object iotaRepresentable, boolean moderate, int startSize) {
+    public static Iota deserialize(Object iotaRepresentable, boolean moderate, int startSize) throws DeserializationLimitException {
         contextFrames.get().push(new Context(moderate, startSize));
         var decodeResult = IotaType.TYPED_CODEC.decode(LuaOps.INSTANCE, iotaRepresentable);
         return decodeResult.getPartialOrThrow().getFirst();

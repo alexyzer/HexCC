@@ -44,7 +44,7 @@ dependencies {
     }
 
     //IoticBlocks fabric
-    modCompileOnly(rootProject.files("libs/ioticblocks-fabric-${rootProject.iotic_blocks_version}.jar"))
+    modImplementation(rootProject.files("libs/ioticblocks-fabric-${rootProject.iotic_blocks_version}.jar"))
 
     //Mod Menu
     modImplementation("com.terraformersmc:modmenu:${rootProject.modmenu_version}")

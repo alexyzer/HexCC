@@ -58,7 +58,7 @@ dependencies {
     implementation(rootProject.files("libs/hexcasting-neoforge-$rootProject.minecraft_version-${rootProject.hexcasting_version}.jar"))
 
     //IoticBlocks neoforge
-    modCompileOnly(rootProject.files("libs/ioticblocks-neoforge-${rootProject.iotic_blocks_version}.jar"))
+    implementation(rootProject.files("libs/ioticblocks-neoforge-${rootProject.iotic_blocks_version}.jar"))
 
     //HexCasting dependencies
     modRuntimeOnly("at.petra-k:paucal:$rootProject.paucal_version+$rootProject.minecraft_version-neoforge")

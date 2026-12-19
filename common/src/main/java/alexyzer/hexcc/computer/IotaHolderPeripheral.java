@@ -9,8 +9,6 @@ import dan200.computercraft.api.lua.LuaFunction;
 import dan200.computercraft.api.peripheral.GenericPeripheral;
 import dan200.computercraft.api.peripheral.PeripheralType;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.NotNull;
 
 public class IotaHolderPeripheral implements GenericPeripheral {
@@ -36,8 +34,7 @@ public class IotaHolderPeripheral implements GenericPeripheral {
 
     @LuaFunction(value = "writeIota", mainThread = true)
     public static void lua$writeIota(ADIotaHolder iotaHolder, Object luaIota) {
-        var level = (ServerLevel) ((BlockEntity) iotaHolder).getLevel();
-        var iota = IotaSerialization.deserialize(luaIota, level, true, 0);
+        var iota = IotaSerialization.deserialize(luaIota, true, 0);
         iotaHolder.writeIota(iota, false);
     }
 
@@ -55,8 +52,7 @@ public class IotaHolderPeripheral implements GenericPeripheral {
         if (iotaHolder instanceof ADIotaHolder adIotaHolder) {
             lua$writeIota(adIotaHolder, luaIota);
         } else {
-            var level = (ServerLevel) ((BlockEntity) iotaHolder).getLevel();
-            var iota = IotaSerialization.deserialize(luaIota, level, true, 0);
+            var iota = IotaSerialization.deserialize(luaIota, true, 0);
             iotaHolder.hexcc$writeIota(iota);
         }
     }

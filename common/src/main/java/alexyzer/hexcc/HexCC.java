@@ -3,6 +3,7 @@ package alexyzer.hexcc;
 import alexyzer.hexcc.computer.HexLib;
 import alexyzer.hexcc.computer.IotaHolderPeripheral;
 import alexyzer.hexcc.misc.IotaPermit;
+import alexyzer.hexcc.optional.IoticBlocksIntegration;
 import alexyzer.hexcc.optional.MoreIotasIntegration;
 import com.mojang.logging.LogUtils;
 import dan200.computercraft.api.ComputerCraftAPI;
@@ -26,6 +27,9 @@ public final class HexCC {
 
         if (isModLoaded.apply("moreiotas"))
             MoreIotasIntegration.init();
+
+        if (isModLoaded.apply("ioticblocks"))
+            IoticBlocksIntegration.init();
     }
 
     public static void onReloadAsync(ResourceManager resourceManager) {

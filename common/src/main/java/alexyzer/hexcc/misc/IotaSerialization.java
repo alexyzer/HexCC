@@ -3,7 +3,6 @@ package alexyzer.hexcc.misc;
 import alexyzer.hexcc.mixincompanion.LanguageWorkaround;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
-import net.minecraft.server.level.ServerLevel;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayDeque;
@@ -16,8 +15,8 @@ public class IotaSerialization {
         return contextFrames.get().peek();
     }
 
-    public static Iota deserialize(Object iotaRepresentable, ServerLevel level, boolean moderate, int startSize) {
-        contextFrames.get().push(new Context(level, moderate, startSize));
+    public static Iota deserialize(Object iotaRepresentable, boolean moderate, int startSize) {
+        contextFrames.get().push(new Context(moderate, startSize));
         var decodeResult = IotaType.TYPED_CODEC.decode(LuaOps.INSTANCE, iotaRepresentable);
         return decodeResult.getPartialOrThrow().getFirst();
     }
@@ -32,13 +31,11 @@ public class IotaSerialization {
     }
 
     public static final class Context {
-        public final ServerLevel level;
         public final boolean moderate;
         public int totalSize;
         public int depth = 0;
 
-        private Context(ServerLevel level, boolean moderate, int startSize) {
-            this.level = level;
+        private Context(boolean moderate, int startSize) {
             this.moderate = moderate;
             this.totalSize = startSize;
         }

@@ -413,9 +413,8 @@ public class StaffPeripheral implements IPeripheral {
     }
 
     public Iota deserializeIota(Object iotaRepresentable) {
-        var env = vm.getEnv();
-        var iota = IotaSerialization.deserialize(iotaRepresentable, env.getWorld(), true, totalStackSize);
-        return IotaPermit.validateIota(iota, env.getWorld());
+        var iota = IotaSerialization.deserialize(iotaRepresentable, true, totalStackSize);
+        return IotaPermit.validateIota(iota, vm.getEnv().getWorld());
     }
 
     public void recalculateStackSize() {

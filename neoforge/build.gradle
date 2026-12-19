@@ -120,6 +120,7 @@ modrinth {
         required.project "cloth-config"
         optional.project "moreiotas"
         optional.project "ioticblocks"
+        optional.project "hexdebug"
     }
     changelog = publish_changelog
 }

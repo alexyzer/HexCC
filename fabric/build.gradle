@@ -110,6 +110,7 @@ modrinth {
         required.project "fabric-api"
         optional.project "moreiotas"
         optional.project "ioticblocks"
+        optional.project "hexdebug"
         optional.project "modmenu"
     }
     changelog = publish_changelog

@@ -16,9 +16,9 @@ staff.cast()         --Hermes' Gambit
 ___
 
 Following "Extra" features are planned, some with config toggle.
-- Fake player implementation for Turtle Casting Environment.
-- Mishaps affecting the executing computer (fuel drainage, shutdowns, block breaking).
-- Equipping media phials as peripherals.
+- Fake player implementation for Turtle Casting Environment. - Done
+- Mishaps affecting the executing computer (fuel drainage, shutdowns, block breaking). - A bit.
+- Equipping media phials as peripherals. - Done.
 - Utility library "hexlib", packaging convenient and extra features using this API.
 ___
 ### Currently implemented:

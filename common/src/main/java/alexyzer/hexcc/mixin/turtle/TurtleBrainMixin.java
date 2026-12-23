@@ -36,13 +36,13 @@ public abstract class TurtleBrainMixin {
     @Inject(method = "consumeFuel", at = @At("TAIL"), locals = LocalCapture.CAPTURE_FAILHARD, cancellable = true)
     public void consumeFuel(int fuel, CallbackInfoReturnable<Boolean> cir, int consumption) {
         if (/*already successful*/cir.getReturnValue()) return;
-        else if (!HexCCConfig.NEEDS_STAFF_TO_CONVERT_MEDIA_TO_FUEL ||
+        else if (!HexCCConfig.INSTANCE.NEEDS_STAFF_TO_CONVERT_MEDIA_TO_FUEL ||
                  getUpgrade(TurtleSide.LEFT) instanceof StaffUpgrade ||
                  getUpgrade(TurtleSide.RIGHT) instanceof StaffUpgrade
         ) {
             var fuelQuota = consumption - getFuelLevel();
             var fuelQuotaInMedia = Math.max(0, (long) Math.ceil(
-                    (double) fuelQuota * HexCCConfig.DUST_FOR_FUEL_RATIO * MediaConstants.DUST_UNIT
+                    (double) fuelQuota * HexCCConfig.INSTANCE.DUST_FOR_FUEL_RATIO * MediaConstants.DUST_UNIT
             ));
 
             var costLeftSimulated = TurtleCastEnv.extractTurtleMedia((ITurtleAccess) this, fuelQuotaInMedia, true);

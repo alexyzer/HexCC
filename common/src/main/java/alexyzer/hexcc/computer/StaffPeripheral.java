@@ -47,8 +47,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import static alexyzer.hexcc.HexCCConfig.PERSIST_STATE;
-import static alexyzer.hexcc.HexCCConfig.REPLENISH_TICKS;
 import static alexyzer.hexcc.computer.StaffUpgrade.TYPE_STR;
 
 public class StaffPeripheral implements IPeripheral {
@@ -90,7 +88,7 @@ public class StaffPeripheral implements IPeripheral {
         this.computer = computer;
 
         var env = envInitializer.get();
-        if (PERSIST_STATE) {
+        if (HexCCConfig.INSTANCE.PERSIST_STATE) {
             var nullableOptionalImage = dataGetter.get().get(StaffSaveComponent.INSTANCE);
             var nullableImage = nullableOptionalImage != null ? nullableOptionalImage.orElse(null) : null;
             vm = new CastingVM(
@@ -120,7 +118,7 @@ public class StaffPeripheral implements IPeripheral {
     }
 
     public void save() {
-        if (HexCCConfig.PERSIST_STATE)
+        if (HexCCConfig.INSTANCE.PERSIST_STATE)
             dataSetter.accept(
                 DataComponentPatch
                         .builder()
@@ -137,12 +135,12 @@ public class StaffPeripheral implements IPeripheral {
             needsUpdate = false;
             var image = vm.getImage();
 
-            var replenish_rate = HexConfig.ServerConfigAccess.DEFAULT_MAX_OP_COUNT / REPLENISH_TICKS;
+            var replenish_rate = HexConfig.ServerConfigAccess.DEFAULT_MAX_OP_COUNT / HexCCConfig.INSTANCE.REPLENISH_TICKS;
             var ops_consumed = Math.max(image.getOpsConsumed() - replenish_rate, 0);
             if (ops_consumed > 0) needsUpdate = true; //Update until 0
 
             //Reset cast() call limit
-            cast$remaining.set(HexCCConfig.MAX_CASTS_PER_TICK);
+            cast$remaining.set(HexCCConfig.INSTANCE.MAX_CASTS_PER_TICK);
 
             image = image.copy(image.getStack(), image.getParenCount(), image.getParenthesized(), image.getEscapeNext(), image.getSimulateNext(), ops_consumed, image.getComponents());
             vm.setImage(image);
@@ -255,7 +253,7 @@ public class StaffPeripheral implements IPeripheral {
 
     //Helpers
 
-    public final AtomicInteger cast$remaining = new AtomicInteger(HexCCConfig.MAX_CASTS_PER_TICK);
+    public final AtomicInteger cast$remaining = new AtomicInteger(HexCCConfig.INSTANCE.MAX_CASTS_PER_TICK);
     public MethodResult cast(Iota iota) throws LuaException {
 
         synchronized (cast$remaining) {
@@ -306,7 +304,7 @@ public class StaffPeripheral implements IPeripheral {
 
     public void cast$exhaust() {
         //Exhaust cast() limit on mishap
-        if (HexCCConfig.STUMBLE_ON_MISHAP) cast$remaining.set(0);
+        if (HexCCConfig.INSTANCE.STUMBLE_ON_MISHAP) cast$remaining.set(0);
     }
 
     public TreeList<Iota> getStack() {

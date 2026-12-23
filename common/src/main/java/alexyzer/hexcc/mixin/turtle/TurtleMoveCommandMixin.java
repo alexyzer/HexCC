@@ -21,12 +21,12 @@ public abstract class TurtleMoveCommandMixin implements FreeTurtleMoveCommand {
 
         var fuelLevel = turtle.getFuelLevel();
         if (fuelLevel < 1 &&
-            (!HexCCConfig.NEEDS_STAFF_TO_CONVERT_MEDIA_TO_FUEL ||
+            (!HexCCConfig.INSTANCE.NEEDS_STAFF_TO_CONVERT_MEDIA_TO_FUEL ||
              turtle.getUpgrade(TurtleSide.LEFT) instanceof StaffUpgrade ||
              turtle.getUpgrade(TurtleSide.RIGHT) instanceof StaffUpgrade)
         ) {
             var fuelQuotaInMedia = Math.max(0, (long) Math.ceil(
-                    HexCCConfig.DUST_FOR_FUEL_RATIO * MediaConstants.DUST_UNIT
+                    HexCCConfig.INSTANCE.DUST_FOR_FUEL_RATIO * MediaConstants.DUST_UNIT
             ));
             var costLeftSimulated = TurtleCastEnv.extractTurtleMedia(turtle, fuelQuotaInMedia, true);
             if (costLeftSimulated <= 0) fuelLevel = 1;

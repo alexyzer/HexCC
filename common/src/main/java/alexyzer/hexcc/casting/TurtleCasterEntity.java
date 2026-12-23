@@ -236,7 +236,7 @@ public class TurtleCasterEntity extends LivingEntity {
 
     @Override
     public void setDeltaMovement(Vec3 deltaMovement) {
-        var MOVEMENT_THRESHOLD = HexCCConfig.MOVEMENT_THRESHOLD;
+        var MOVEMENT_THRESHOLD = HexCCConfig.INSTANCE.MOVEMENT_THRESHOLD;
         if (!(deltaMovement.lengthSqr() >= MOVEMENT_THRESHOLD * MOVEMENT_THRESHOLD)) return;
 
         Direction movementDirection = Util.getDominantDirection(deltaMovement.x, deltaMovement.y, deltaMovement.z);
@@ -270,7 +270,7 @@ public class TurtleCasterEntity extends LivingEntity {
 
     @Override
     public void setHealth(float newHeath) {
-        if (HexCCConfig.TURTLE_HEALTH_EFFECTS && turtle instanceof TurtleBrain turtleBrain) {
+        if (HexCCConfig.INSTANCE.TURTLE_HEALTH_EFFECTS && turtle instanceof TurtleBrain turtleBrain) {
             var healthRatio = Math.clamp(newHeath, 0, NOMINAL_HEALTH) / NOMINAL_HEALTH;
             if (!(Math.random() <= healthRatio)) {
                 var computer = turtleBrain.getOwner().getServerComputer();

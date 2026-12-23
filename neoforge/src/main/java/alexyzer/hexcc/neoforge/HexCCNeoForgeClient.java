@@ -13,6 +13,6 @@ public class HexCCNeoForgeClient {
     public HexCCNeoForgeClient(ModContainer container) {
         //Use AutoConfig generated Screen
         container.registerExtensionPoint(IConfigScreenFactory.class,
-                (modContainer, parent) -> AutoConfig.getConfigScreen(HexCCConfig.class, parent).get());
+                (modContainer, parent) -> AutoConfig.getConfigScreen(HexCCConfig.Data.class, parent).get());
     }
 }

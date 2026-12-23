@@ -32,7 +32,7 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
     public TurtleCastEnv(ITurtleAccess turtle) {
         super((ServerLevel) turtle.getLevel());
         this.turtle = turtle;
-        this.castingEntity = HexCCConfig.USE_TURTLE_CASTER_ENTITY
+        this.castingEntity = HexCCConfig.INSTANCE.USE_TURTLE_CASTER_ENTITY
                 ? new TurtleCasterEntity(turtle, turtle.getLevel())
                 : null;
     }
@@ -125,7 +125,7 @@ public class TurtleCastEnv extends CastingEnvironment implements IComputerBasedC
 
     @Override
     protected boolean isVecInRangeEnvironment(Vec3 vec) {
-        return vec.distanceToSqr(turtle.getPosition().getCenter()) <= HexCCConfig.COMPUTER_AMBIT_RADIUS * HexCCConfig.COMPUTER_AMBIT_RADIUS + 1.0E-11;
+        return vec.distanceToSqr(turtle.getPosition().getCenter()) <= HexCCConfig.INSTANCE.COMPUTER_AMBIT_RADIUS * HexCCConfig.INSTANCE.COMPUTER_AMBIT_RADIUS + 1.0E-11;
     }
 
     @Override

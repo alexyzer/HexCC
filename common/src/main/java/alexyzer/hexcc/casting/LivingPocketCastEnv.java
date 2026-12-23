@@ -101,7 +101,7 @@ public class LivingPocketCastEnv extends CastingEnvironment implements IComputer
 
     @Override
     protected boolean isVecInRangeEnvironment(Vec3 vec) {
-        return vec.distanceToSqr(pocket.getPosition()) <= HexCCConfig.COMPUTER_AMBIT_RADIUS * HexCCConfig.COMPUTER_AMBIT_RADIUS + 1.0E-11;
+        return vec.distanceToSqr(pocket.getPosition()) <= HexCCConfig.INSTANCE.COMPUTER_AMBIT_RADIUS * HexCCConfig.INSTANCE.COMPUTER_AMBIT_RADIUS + 1.0E-11;
     }
 
     @Override

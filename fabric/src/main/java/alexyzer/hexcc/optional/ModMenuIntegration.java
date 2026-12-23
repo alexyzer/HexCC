@@ -9,6 +9,6 @@ public class ModMenuIntegration implements ModMenuApi {
     @Override
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
         //Use AutoConfig generated Screen
-        return parent -> AutoConfig.getConfigScreen(HexCCConfig.class, parent).get();
+        return parent -> AutoConfig.getConfigScreen(HexCCConfig.Data.class, parent).get();
     }
 }

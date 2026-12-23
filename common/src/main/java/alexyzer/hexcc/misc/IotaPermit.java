@@ -81,7 +81,7 @@ public class IotaPermit {
             var valid = EntityIota.TYPE.validate(((EntityIota) entityIota), level);
             if (!valid) return new NullIota();
 
-            if (!HexCCConfig.ALLOW_PLAYER_DESERIALIZATION && ((EntityIota) entityIota).uuidIsPlayer()) return new GarbageIota();
+            if (!HexCCConfig.INSTANCE.ALLOW_PLAYER_DESERIALIZATION && ((EntityIota) entityIota).uuidIsPlayer()) return new GarbageIota();
 
             return entityIota;
         }

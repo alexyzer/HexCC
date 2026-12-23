@@ -20,7 +20,7 @@ public final class HexCC {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public static void onCommonSetup(Function<String, Boolean> isModLoaded) {
-        AutoConfig.register(HexCCConfig.class, Toml4jConfigSerializer::new);
+        AutoConfig.register(HexCCConfig.Data.class, Toml4jConfigSerializer::new);
         IotaPermit.BuiltInValidators.register();
         ComputerCraftAPI.registerAPIFactory(computer -> HexLib.INSTANCE);
         ComputerCraftAPI.registerGenericSource(new IotaHolderPeripheral());

@@ -86,7 +86,7 @@ public class LuaIotaCodecs {
                     if (table.get("type") instanceof String typeStr) {
                         var typeResLoc = Util.parseWithHexDefault(typeStr);
                         if (context.moderate) {
-                            var allowed = IotaPermit.typePermits.getOrDefault(typeResLoc, HexCCConfig.ALLOW_UNKNOWN_IOTAS);
+                            var allowed = IotaPermit.typePermits.getOrDefault(typeResLoc, HexCCConfig.INSTANCE.ALLOW_UNKNOWN_IOTAS);
                             if (!allowed) {
                                 iota = new GarbageIota();
                                 break;
@@ -192,7 +192,7 @@ public class LuaIotaCodecs {
                         });
                         case /*absent*/ null -> DataResult.success(HexDir.EAST);
                     }).flatMap(start_dir -> {
-                        if (HexCCConfig.ALLOW_INVALID_PATTERNS)
+                        if (HexCCConfig.INSTANCE.ALLOW_INVALID_PATTERNS)
                             return DataResult.success(new HexPattern(start_dir, HexSignature.fromAnglesStringUnchecked(angles)));
 
                         try {
